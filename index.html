@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TracGyn Peças – Caminhões, Diesel, Tratores e Linha Amarela</title>
+<meta name="description" content="TracGyn – peças para caminhões, motores diesel, guinchos, tratores e linha amarela. Cotação rápida pelo WhatsApp (62) 99473-6108.">
+<meta name="theme-color" content="#131417">
+<meta property="og:title" content="TracGyn – Peças para Caminhões, Diesel, Tratores e Máquinas Pesadas">
+<meta property="og:description" content="Cotação rápida pelo WhatsApp (62) 99473-6108.">
+<meta property="og:image" content="img/logo-fundo-claro.png">
+<link rel="icon" href="img/logo-fundo-claro.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coal:#131417; --coal2:#1c1e22; --coal3:#26292e;
+    --paper:#f3f1ec; --white:#fff; --line:#e2dfd7;
+    --ink:#141518; --text:#33363c; --muted:#6d7078;
+    --y:#FFC20E; --y2:#ffd54a; --yd:#d99f00;
+    --wa:#25D366; --wa-d:#1ebe5a;
+    --max:1240px;
+    --ease:cubic-bezier(.2,.7,.2,1); --bounce:cubic-bezier(.34,1.56,.64,1);
+    --cut:18px;
+    --hz:repeating-linear-gradient(-45deg,var(--y) 0 14px,var(--coal) 14px 28px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:74px;overflow-x:hidden;overflow-x:clip}
+  body{font-family:'Barlow',system-ui,sans-serif;font-size:16.5px;line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:.3px;color:var(--ink)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.5px}
+  section{padding:100px 0;position:relative}
+  .hz{height:10px;background:var(--hz)}
+  .cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+  /* títulos de seção numerados */
+  .shead{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:46px}
+  .shead .num{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(70px,9vw,128px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--y);grid-row:span 2}
+  .shead .k{font-weight:700;text-transform:uppercase;letter-spacing:3px;font-size:13px;color:var(--yd)}
+  .shead h2{font-size:clamp(36px,5vw,62px);font-weight:800}
+  .shead p{grid-column:2;color:var(--muted);max-width:620px;margin-top:4px}
+  .dark .shead h2{color:#fff}.dark .shead p{color:#a3a7ae}
+
+  /* botões */
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border:0;border-radius:10px;transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .25s;white-space:nowrap}
+  .btn-y:hover{box-shadow:0 10px 24px rgba(255,194,14,.3)}
+  .btn-wa:hover{box-shadow:0 10px 24px rgba(37,211,102,.3)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn:active{transform:scale(.96)}
+  .btn-y{background:var(--y);color:var(--ink)}
+  .btn-y:hover{background:var(--y2);transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:var(--wa-d);transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:#fff;color:var(--ink)}
+  .btn .arr{transition:transform .3s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:ripple .6s ease-out forwards}
+  @keyframes ripple{to{transform:scale(1);opacity:0}}
+
+  /* barra superior + header */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:var(--y);transform-origin:left;transform:scaleX(0)}
+  .topbar{background:var(--y);color:var(--ink);font-weight:600;font-size:14px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:16px}
+  .topbar a{display:inline-flex;align-items:center;gap:7px}
+  .topbar a:hover{text-decoration:underline}
+  .topbar svg{width:15px;height:15px}
+  .topbar .r{display:flex;gap:22px}
+  header{position:sticky;top:0;z-index:100;background:rgba(19,20,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand img{height:50px;width:auto;transition:transform .3s var(--ease)}
+  .brand:hover img{transform:scale(1.05) rotate(-1deg)}
+  .menu{display:flex;align-items:center;gap:4px}
+  .menu a{font-weight:600;font-size:15.5px;color:#cfd2d7;padding:8px 14px;position:relative;transition:color .2s}
+  .menu a::before{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .menu a:hover{color:#fff}
+  .menu a.active{color:#fff}
+  .menu a:hover::before,.menu a.active::before{transform:scaleX(1)}
+  .nav .btn{padding:10px 18px;font-size:15px}
+  .burger{display:none;width:46px;height:46px;border:0;border-radius:10px;background:var(--y);position:relative;color:var(--ink)}
+  .burger i{position:absolute;left:12px;width:22px;height:2.5px;background:currentColor;transition:transform .35s var(--ease),opacity .2s,top .35s var(--ease)}
+  .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:29px}
+  .burger[aria-expanded="true"] i:nth-child(1){top:22px;transform:rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+  /* hero dividido com corte diagonal */
+  .hero{background:var(--coal);color:#fff;padding:0;overflow:hidden;isolation:isolate}
+  .hero-in{position:relative;min-height:min(680px,88vh);display:flex;align-items:center}
+  .hero-txt{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:100px 22px 110px}
+  .hero-txt>*{max-width:600px}
+  .hl{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;opacity:0;animation:up .8s var(--ease) 1.1s forwards}
+  .hl li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;color:#e9eaed}
+  .hl li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y)}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--y);opacity:0;animation:up .7s var(--ease) .1s forwards}
+  .hero .eyebrow::before{content:"";width:34px;height:3px;background:var(--y)}
+  .hero h1{color:#fff;font-family:'Barlow',sans-serif;text-transform:none;font-weight:800;letter-spacing:-1px;line-height:1.05;font-size:clamp(42px,5.4vw,72px);margin:18px 0 0}
+  .hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) skewY(6deg);animation:upw .7s var(--ease) forwards}
+  .hero h1 .y{color:var(--y)}
+  @keyframes upw{to{opacity:1;transform:none}}
+  .hero p.lead{max-width:520px;margin-top:22px;font-size:18.5px;color:#c4c7cd;opacity:0;animation:up .8s var(--ease) .9s forwards}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chips span{font-family:'Barlow Condensed';font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border:1px solid rgba(255,255,255,.2);color:#e6e7ea;opacity:0;animation:up .5s var(--ease) forwards}
+  .chips span b{color:var(--y);margin-right:6px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:up .8s var(--ease) 1.5s forwards}
+  .hero-img{position:absolute;inset:0;overflow:hidden;z-index:0}
+  .hero-img .bg{position:absolute;inset:-70px 0;background:#333 url("https://images.unsplash.com/photo-1651928977880-ffb2d963b6b4?w=1800&q=60&auto=format&fit=crop") 70% center/cover;will-change:transform;animation:kb 18s ease-out forwards}
+  @keyframes kb{from{scale:1.15}to{scale:1}}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,18,21,.96) 0%,rgba(17,18,21,.85) 35%,rgba(17,18,21,.25) 70%,rgba(17,18,21,.1)),linear-gradient(0deg,rgba(17,18,21,.7),transparent 35%)}
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* faixa rolante */
+  .ticker{background:var(--y);overflow:hidden;transform:rotate(-1.2deg);margin:-14px -20px 0;position:relative;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .ticker .tk{display:flex;width:max-content;animation:tk 32s linear infinite}
+  .ticker span{font-family:'Barlow Condensed';font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:1px;color:var(--ink);padding:12px 22px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+  .ticker span::after{content:"";width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+  @keyframes tk{to{transform:translateX(-50%)}}
+
+  /* linhas (cartões que expandem) */
+  .lines{display:flex;gap:10px;height:500px}
+  .line{position:relative;flex:1;overflow:hidden;color:#fff;transition:flex .7s var(--ease);background:var(--coal);cursor:pointer;border:0;text-align:left;padding:0}
+  .line img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+  .line::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(10,11,13,.92));transition:background .5s}
+  .line .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
+  .line .n{font-family:'JetBrains Mono';font-size:12px;color:var(--y);letter-spacing:1px}
+  .line h3{color:#fff;font-size:32px;font-weight:800;margin-top:6px}
+  .line p{color:#d3d5d9;font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s,margin .4s;max-width:360px}
+  .line .go{display:inline-flex;align-items:center;gap:8px;margin-top:0;font-family:'Barlow Condensed';font-weight:700;font-size:17px;text-transform:uppercase;color:var(--y);opacity:0;transform:translateY(10px);transition:opacity .4s .1s,transform .4s .1s}
+  .line .go svg{width:18px;height:18px}
+  .line::before{content:"";position:absolute;left:0;top:0;height:6px;width:0;background:var(--y);z-index:3;transition:width .6s var(--ease)}
+  @media (hover:hover) and (min-width:901px){
+    .lines:hover .line{flex:.8}
+    .lines .line:hover{flex:2.6}
+    .line:hover img{transform:scale(1.06)}
+    .line:hover p{max-height:120px;opacity:1;margin-top:8px}
+    .line:hover .go{opacity:1;transform:none;margin-top:10px}
+    .line:hover::before{width:100%}
+    .lines:hover .line:not(:hover) img{filter:grayscale(.8) brightness(.7)}
+  }
+
+  /* catálogo */
+  .cat-bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .fchips{display:flex;gap:8px;flex-wrap:wrap}
+  .fchip{border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:9px 18px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,transform .2s var(--bounce)}
+  .fchip:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--ink)}
+  .fchip.on{background:var(--coal);color:var(--y);box-shadow:none}
+  .search{position:relative;flex:0 1 300px}
+  .search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 44px;border:0;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);outline:none;transition:box-shadow .2s}
+  .search input:focus{box-shadow:inset 0 0 0 2px var(--y)}
+  .search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted)}
+  .cat-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:34px;margin-bottom:18px;font-size:15px;color:var(--muted)}
+  .cat-info b{color:var(--ink)}
+  .lpill{display:none;align-items:center;gap:8px;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:4px 6px 4px 12px;border:0}
+  .lpill.show{display:inline-flex;animation:pop .4s var(--bounce)}
+  .lpill i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;background:var(--ink);color:var(--y);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .prod{background:#fff;display:flex;flex-direction:column;position:relative;transition:transform .45s var(--ease),box-shadow .45s,opacity .35s,scale .35s;box-shadow:0 1px 0 var(--line)}
+  .prod:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,21,24,.14)}
+  .prod.hide{opacity:0;scale:.92;pointer-events:none}
+  .prod[hidden]{display:none}
+  .prod .ph{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;padding:26px;overflow:hidden;border-bottom:1px solid #eeece6}
+  .prod .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--bounce)}
+  .prod:hover .ph img{transform:scale(1.08) rotate(-4deg)}
+  .prod .ref{position:absolute;top:12px;left:14px;color:#9a9da4}
+  .prod .cat{position:absolute;top:10px;right:10px;font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;background:var(--coal);color:var(--y);padding:3px 9px}
+  .prod .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .prod h3{font-size:25px;font-weight:800}
+  .prod p{color:var(--muted);font-size:14.5px;margin:6px 0 12px;flex:1;line-height:1.45}
+  .prod .apl{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+  .prod .apl span{font-size:12px;font-weight:600;color:var(--text);background:var(--paper);padding:2px 8px}
+  .prod .cotar{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-radius:8px;background:var(--paper);font-weight:700;font-size:15px;color:var(--ink);padding:11px 14px;transition:background .25s,color .25s;position:relative;overflow:hidden}
+  .prod .cotar svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+  .prod:hover .cotar{background:var(--y)}
+  .prod .cotar:hover svg{transform:translateX(5px)}
+  .prod::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--y);transition:width .5s var(--ease)}
+  .prod:hover::after{width:100%}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+  .empty.show{display:block;animation:up .4s var(--ease)}
+  .empty a{color:var(--yd);font-weight:700}
+  .note{margin-top:22px;font-size:13px;color:#9a9da4}
+
+  /* guincho */
+  .tow{background:var(--coal);color:#fff;overflow:hidden;isolation:isolate;padding:0}
+  .tow-in{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+  .tow-img{position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+  .tow-img .bg{position:absolute;inset:-80px 0;background:#333 url("https://images.unsplash.com/photo-1742069029207-0aacf8fa4401?w=1300&q=60&auto=format&fit=crop") center/cover;will-change:transform}
+  .tow-txt{padding:80px max(22px,calc((100vw - var(--max))/2 + 22px)) 80px 30px;display:flex;flex-direction:column;justify-content:center}
+  .tow-txt h2{color:#fff;font-size:clamp(40px,5vw,64px);font-weight:800}
+  .tow-txt h2 em{font-style:normal;color:var(--y)}
+  .tow-txt>p{color:#b9bcc2;margin:18px 0 26px;max-width:520px}
+  .tow-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:32px}
+  .tow-list li{display:flex;gap:10px;align-items:center;font-weight:600;color:#e7e8eb}
+  .tow-list li::before{content:"";width:10px;height:10px;flex:none;background:var(--y);transform:rotate(45deg)}
+
+  /* como funciona */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 22px);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+  .steps.in::before{transform:scaleX(1)}
+  .step{text-align:center;padding:0 22px;position:relative}
+  .step .ic{width:88px;height:88px;margin:0 auto 22px;background:var(--y);display:grid;place-items:center;position:relative;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transition:transform .5s var(--bounce)}
+  .step:hover .ic{transform:rotate(30deg) scale(1.08)}
+  .step:hover .ic svg{transform:rotate(-30deg)}
+  .step .ic svg{width:36px;height:36px;color:var(--ink);transition:transform .5s var(--bounce)}
+  .step .mono{color:var(--yd)}
+  .step h3{font-size:30px;font-weight:800;margin:6px 0 10px}
+  .step p{color:var(--muted);max-width:320px;margin:0 auto}
+
+  /* marcas: duas faixas rolando */
+  .brands{background:#fff;padding:70px 0;overflow:hidden}
+  .brands .shead{margin-bottom:34px}
+  .mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .mq + .mq{margin-top:14px}
+  .mq .tr{display:flex;gap:14px;padding-right:14px;width:max-content;animation:tk 40s linear infinite}
+  .mq.rev .tr{animation-direction:reverse}
+  .mq:hover .tr{animation-play-state:paused}
+  .logo{width:190px;height:96px;flex:none;display:grid;place-items:center;padding:16px 22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .3s var(--bounce)}
+  .logo:hover{box-shadow:inset 0 0 0 2px var(--y);transform:translateY(-4px)}
+  .logo img{max-height:56px;max-width:100%;width:auto;object-fit:contain}
+  .brands .note{text-align:center}
+
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .qa{background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,opacity .8s var(--ease),transform .8s var(--ease)}
+  .qa.open{box-shadow:inset 4px 0 0 var(--y),inset 0 0 0 1px var(--line)}
+  .qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;border:0;background:none;padding:20px 22px;font-weight:700;font-size:17px;color:var(--ink)}
+  .qa button i{flex:none;width:30px;height:30px;background:var(--paper);position:relative;transition:background .3s,transform .4s var(--ease)}
+  .qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--ink);transition:transform .4s var(--ease)}
+  .qa button i::after{transform:rotate(90deg)}
+  .qa.open button i{background:var(--y);transform:rotate(180deg)}
+  .qa.open button i::after{transform:rotate(0)}
+  .qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .qa.open .ans{grid-template-rows:1fr}
+  .qa .ans>div{overflow:hidden}
+  .qa .ans p{padding:0 22px 20px;color:var(--muted)}
+
+  /* contato */
+  .contact-sec{background:var(--coal);color:#fff;overflow:hidden}
+  .contact-sec::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+  .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start;position:relative}
+  .bigtel{display:block;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(44px,6vw,78px);line-height:1;color:var(--y);margin:8px 0 24px;transition:letter-spacing .4s var(--ease)}
+  .bigtel:hover{letter-spacing:2px}
+  .clist{display:grid;gap:2px}
+  .clist a{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--coal2);transition:background .25s,transform .3s var(--ease)}
+  .clist a:hover{background:var(--coal3);transform:translateX(6px)}
+  .clist .ic{width:46px;height:46px;background:var(--y);color:var(--ink);display:grid;place-items:center;flex:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+  .clist .ic svg{width:22px;height:22px}
+  .clist small{display:block;color:#8e929a;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+  .clist strong{font-size:18px;font-weight:600;word-break:break-word}
+  form{background:#fff;color:var(--text);padding:34px;display:grid;gap:16px;position:relative;transition:box-shadow .4s,opacity .8s var(--ease),transform .8s var(--ease)}
+  form::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--hz)}
+  form.flash{box-shadow:0 0 0 6px rgba(255,194,14,.35)}
+  form h3{font-size:34px;font-weight:800}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:1px}
+  input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--paper);border:0;box-shadow:inset 0 -2px 0 #d6d3ca;padding:12px 14px;outline:none;transition:box-shadow .25s,background .2s;border-radius:0;text-transform:none;letter-spacing:0;font-weight:400}
+  input:focus,textarea:focus,select:focus{box-shadow:inset 0 -3px 0 var(--y);background:#fff8e1}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{width:100%}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+  footer{background:#0c0d0f;color:#8e929a;font-size:14px;padding:0 0 30px}
+  .foot{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding-top:40px}
+  .foot img{height:70px;width:auto}
+  .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-family:'Barlow Condensed';font-size:17px;text-transform:uppercase;letter-spacing:.8px;color:#c7cad0}
+  .foot a:hover{color:var(--y)}
+  .foot .c{text-align:right}
+  .foot small{display:block;text-align:center;color:#5d6067;font-size:12px;margin-top:28px;padding-top:20px;border-top:1px solid #1f2125}
+
+  /* flutuantes */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .3s var(--bounce);scale:0;animation:popin .6s var(--bounce) 1.8s forwards}
+  @keyframes popin{to{scale:1}}
+  @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.2s ease-out infinite}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+  .wa-float:hover{transform:scale(1.1) rotate(-8deg)}
+  .wa-float svg{width:32px;height:32px;color:#fff}
+  .to-top{position:fixed;right:29px;bottom:94px;z-index:90;width:42px;height:42px;border:0;background:var(--y);color:var(--ink);display:grid;place-items:center;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s var(--ease);pointer-events:none;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top svg{width:20px;height:20px}
+  .toast{position:fixed;left:50%;bottom:100px;z-index:130;translate:-50% 0;background:var(--coal);color:#fff;padding:12px 18px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px rgba(0,0,0,.3);border-left:4px solid var(--y);opacity:0;transform:translateY(20px) scale(.95);transition:opacity .3s,transform .4s var(--bounce);pointer-events:none;max-width:calc(100% - 32px)}
+  .toast.show{opacity:1;transform:none}
+  .toast svg{width:18px;height:18px;color:var(--wa);flex:none}
+  /* transição: faixas diagonais */
+  .curtain{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;grid-template-columns:repeat(5,1fr)}
+  .curtain i{background:var(--y);transform:scaleY(0);transform-origin:bottom}
+  .curtain i:nth-child(even){background:var(--coal)}
+  .curtain b{position:fixed;inset:0;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(44px,8vw,96px);text-transform:uppercase;color:#fff;-webkit-text-stroke:2px var(--coal);opacity:0;transition:opacity .2s}
+  .curtain.in i{transform:scaleY(1);transition:transform .38s cubic-bezier(.7,0,.3,1)}
+  .curtain.in b{opacity:1;transition-delay:.25s}
+  .curtain.out i{transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.7,0,.3,1)}
+  .curtain i:nth-child(2){transition-delay:.04s!important}.curtain i:nth-child(3){transition-delay:.08s!important}.curtain i:nth-child(4){transition-delay:.12s!important}.curtain i:nth-child(5){transition-delay:.16s!important}
+
+  /* revelar ao rolar */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.left{transform:translateX(-60px)}
+  .reveal.right{transform:translateX(60px)}
+  .reveal.zoom{transform:scale(.9)}
+  .reveal.in{opacity:1;transform:none}
+  .shead.reveal .num{display:inline-block;transform:translateY(30px);opacity:0;transition:transform .9s var(--bounce) .15s,opacity .6s .15s}
+  .shead.reveal.in .num{transform:none;opacity:1}
+
+  .mbar{display:none}
+
+  /* ===== Responsivo ===== */
+  @media (max-width:1100px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .menu a{padding:8px 10px;font-size:17px}
+  }
+  @media (max-width:900px){
+    .reveal.left,.reveal.right{transform:translateY(40px)}
+    .reveal.in{transform:none}
+    .topbar .r a:first-child{display:none}
+    .menu{position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--coal);border-bottom:4px solid var(--y);padding:8px 22px 18px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s var(--ease),visibility .45s}
+    .menu.open{clip-path:inset(0);visibility:visible}
+    .menu a{padding:14px 4px;font-size:22px;border-bottom:1px solid rgba(255,255,255,.08);opacity:0;transform:translateX(-16px);transition:opacity .3s,transform .4s var(--ease),color .2s}
+    .menu a::before{display:none}
+    .menu a.active{color:var(--y)}
+    .menu.open a{opacity:1;transform:none}
+    .menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(3){transition-delay:.08s}.menu.open a:nth-child(4){transition-delay:.12s}.menu.open a:nth-child(5){transition-delay:.16s}.menu.open a:nth-child(6){transition-delay:.2s}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero-in{min-height:0}
+    .hero-img .bg{background-position:72% center}
+    .hero-img::after{background:linear-gradient(180deg,rgba(17,18,21,.1) 0%,rgba(17,18,21,.35) 25%,rgba(17,18,21,.85) 50%,rgba(17,18,21,.96) 100%)}
+    .hero-txt{padding:200px 22px 64px}
+    .lines{height:auto;display:grid;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -22px;padding:0 22px 10px;scrollbar-width:none}
+    .lines::-webkit-scrollbar{display:none}
+    .line{height:400px;scroll-snap-align:start}
+    .line p{max-height:none;opacity:1;margin-top:8px}
+    .line .go{opacity:1;transform:none;margin-top:10px}
+    .line::before{width:100%}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .tow-in{grid-template-columns:1fr}
+    .tow-img{height:300px;clip-path:polygon(0 0,100% 0,100% 100%,0 86%)}
+    .tow-txt{padding:40px 22px 70px}
+    .steps{grid-template-columns:1fr;gap:34px}
+    .steps::before{display:none}
+    .faq{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;gap:34px}
+    .foot{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .foot .c{text-align:center}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    html{scroll-padding-top:66px}
+    .topbar{font-size:13px}
+    .topbar .l{display:none}
+    .topbar .wrap{justify-content:center}
+    .nav{height:66px}
+    .menu{top:66px}
+    .brand img{height:44px}
+    .shead{grid-template-columns:1fr;gap:4px;margin-bottom:28px}
+    .shead .num{font-size:64px;grid-row:auto;-webkit-text-stroke-width:1.5px}
+    .shead p{grid-column:1;font-size:15px}
+    .shead h2{font-size:38px}
+    .hero-txt{padding:170px 22px 56px}
+    .hero h1{font-size:40px}
+    .hero p.lead{font-size:16px;margin-top:16px}
+    .hl{flex-direction:column;gap:6px;margin-top:18px}
+    .hl li{font-size:15px}
+    .hero-actions{margin-top:26px}
+    .hero-actions .btn{width:100%}
+    .line{height:360px}
+    .line h3{font-size:28px}
+    .cat-bar{gap:12px}
+    .fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none;width:calc(100% + 44px)}
+    .fchips::-webkit-scrollbar{display:none}
+    .fchip{flex:none;font-size:16px;padding:8px 13px}
+    .search{flex-basis:100%}
+    .grid{gap:10px}
+    .prod .ph{padding:14px}
+    .prod .ref{top:8px;left:9px;font-size:10px}
+    .prod .cat{font-size:11px;padding:2px 6px;top:6px;right:6px}
+    .prod .bd{padding:12px 12px 12px}
+    .prod h3{font-size:20px}
+    .prod p{font-size:13px;margin:4px 0 8px}
+    .prod .apl{display:none}
+    .prod .cotar{font-size:16px;padding:9px 10px}
+    .tow-img{height:230px}
+    .tow-txt h2{font-size:40px}
+    .tow-list{grid-template-columns:1fr 1fr;gap:8px 12px;font-size:15px}
+    .tow-txt .btn{width:100%}
+    .step h3{font-size:26px}
+    .brands{padding:56px 0}
+    .logo{width:140px;height:74px;padding:12px 14px}
+    .logo img{max-height:42px}
+    .qa button{padding:16px 18px;font-size:16px}
+    .qa .ans p{padding:0 18px 16px;font-size:15px}
+    .clist strong{font-size:16px}
+    form{padding:26px 20px}
+    form h3{font-size:28px}
+    .row{grid-template-columns:1fr}
+    footer{padding-bottom:100px}
+    .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,20,23,.97);border-top:3px solid var(--y);transform:translateY(110%);transition:transform .45s var(--ease)}
+    .mbar.show{transform:none}
+    .mbar .btn{padding:13px 10px;font-size:16px}
+    .prod .cotar{font-size:14px}
+    .fchip{font-size:14px}
+    .wa-float{display:none}
+    .to-top{bottom:86px;right:14px}
+    .toast{bottom:90px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="l">Peças para caminhões, diesel, tratores e linha amarela · Enviamos para todo o Brasil</span>
+    <div class="r">
+      <a href="mailto:tracgynpecas@gmail.com"><svg><use href="#i-mail"/></svg>tracgynpecas@gmail.com</a>
+      <a href="https://wa.me/5562994736108" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>(62) 99473-6108</a>
+    </div>
+  </div>
+</div>
+
+<header id="topo">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="TracGyn – início"><img src="img/logo-transparente.webp" alt="TracGyn – Peças" width="1451" height="835"></a>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#linhas">Linhas</a>
+      <a href="#pecas">Peças</a>
+      <a href="#como">Como Funciona</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a class="btn btn-y" href="#contato">Cotar agora <svg class="arr"><use href="#i-arr"/></svg></a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-in">
+      <div class="hero-txt">
+        <span class="eyebrow">TracGyn Peças</span>
+        <h1 id="title">Peças pra quem <span>não pode parar.</span></h1>
+        <p class="lead">Caminhão, motor diesel, guincho, trator ou máquina de obra: mande o modelo, o código ou uma foto da peça e receba a cotação no WhatsApp.</p>
+        <ul class="hl">
+          <li>Caminhões e motores diesel</li>
+          <li>Guincho e reboque</li>
+          <li>Tratores e linha amarela</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="https://wa.me/5562994736108?text=Ol%C3%A1%2C%20TracGyn!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Cotar no WhatsApp</a>
+          <a class="btn btn-ghost" href="#pecas">Ver peças <svg class="arr"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-img"><div class="bg" id="heroBg"></div></div>
+    </div>
+  </section>
+
+  <section id="linhas">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="num">01</span>
+        <span class="k">Linhas que atendemos</span>
+        <h2>Do asfalto à lavoura</h2>
+        <p>Escolha a linha da sua máquina para ver as peças. Não achou? Manda a foto que a gente procura.</p>
+      </div>
+      <div class="lines">
+        <button class="line reveal" data-go="caminhao"><img loading="lazy" src="https://images.unsplash.com/photo-1755728531186-4efe610d8502?w=900&q=60&auto=format&fit=crop" alt="Caminhões"><div class="in"><span class="n">L-01</span><h3>Caminhões</h3><p>Motor, freio a ar, embreagem, suspensão e elétrica para caminhões leves, médios e pesados.</p><span class="go">Ver peças <svg><use href="#i-arr"/></svg></span></div></button>
+        <button class="line reveal" style="--d:.08s" data-go="diesel"><img loading="lazy" src="https://images.unsplash.com/photo-1793730962883-e3ba8529db8d?w=900&q=60&auto=format&fit=crop" alt="Motor diesel"><div class="in"><span class="n">L-02</span><h3>Motores Diesel</h3><p>Bomba injetora, bicos, turbina, pistões, juntas e kits de retífica.</p><span class="go">Ver peças <svg><use href="#i-arr"/></svg></span></div></button>
+        <button class="line reveal" style="--d:.16s" data-go="guincho"><img loading="lazy" src="https://images.unsplash.com/photo-1730514784243-f0e7f09c9f50?w=900&q=60&auto=format&fit=crop" alt="Guincho"><div class="in"><span class="n">L-03</span><h3>Guincho e Reboque</h3><p>Peças para caminhões guincho, plataformas e reboques.</p><span class="go">Ver peças <svg><use href="#i-arr"/></svg></span></div></button>
+        <button class="line reveal" style="--d:.24s" data-go="trator"><img loading="lazy" src="https://images.unsplash.com/photo-1594771804886-a933bb2d609b?w=900&q=60&auto=format&fit=crop" alt="Trator"><div class="in"><span class="n">L-04</span><h3>Tratores</h3><p>Tratores, colheitadeiras e implementos agrícolas.</p><span class="go">Ver peças <svg><use href="#i-arr"/></svg></span></div></button>
+        <button class="line reveal" style="--d:.32s" data-go="amarela"><img loading="lazy" src="https://images.unsplash.com/photo-1580901369227-308f6f40bdeb?w=900&q=60&auto=format&fit=crop" alt="Escavadeira"><div class="in"><span class="n">L-05</span><h3>Linha Amarela</h3><p>Escavadeiras, retroescavadeiras, pás carregadeiras e motoniveladoras.</p><span class="go">Ver peças <svg><use href="#i-arr"/></svg></span></div></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pecas" style="padding-top:20px">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="num">02</span>
+        <span class="k">Catálogo</span>
+        <h2>Peças em destaque</h2>
+        <p>Algumas das peças que trabalhamos. Toque em “Cotar” e a mensagem já vai pronta para o WhatsApp.</p>
+      </div>
+      <div class="cat-bar reveal">
+        <div class="fchips" id="fchips">
+          <button class="fchip on" data-c="todos">Todas</button>
+          <button class="fchip" data-c="diesel">Diesel</button>
+          <button class="fchip" data-c="motor">Motor</button>
+          <button class="fchip" data-c="freio">Freio</button>
+          <button class="fchip" data-c="eletrica">Elétrica</button>
+          <button class="fchip" data-c="arrefecimento">Arrefecimento</button>
+          <button class="fchip" data-c="transmissao">Transmissão</button>
+        </div>
+        <label class="search" aria-label="Buscar peça"><svg><use href="#i-search"/></svg><input id="busca" type="search" placeholder="Buscar peça…"></label>
+      </div>
+      <div class="cat-info"><span id="count"></span><button class="lpill" id="lpill" aria-label="Remover filtro de linha"><span></span><i>✕</i></button></div>
+      <div class="grid" id="prodGrid">
+        <article class="prod reveal" data-c="diesel" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-101</span><span class="cat">Diesel</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Inline_EDC_pump.JPG?width=500" alt="Bomba injetora em linha"></div>
+          <div class="bd"><h3>Bomba Injetora</h3><p>Bombas em linha e rotativas, bicos injetores e reparos.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.06s" data-c="diesel" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-102</span><span class="cat">Diesel</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Turbocharger-1-.jpg?width=500" alt="Turbina"></div>
+          <div class="bd"><h3>Turbina</h3><p>Turbocompressores novos e kits de reparo para motores diesel.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.12s" data-c="diesel" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-103</span><span class="cat">Diesel</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ceramic_glow_plug.jpg?width=500" alt="Vela aquecedora"></div>
+          <div class="bd"><h3>Vela Aquecedora</h3><p>Velas de pré-aquecimento para partida a frio do motor diesel.</p><div class="apl"><span>Caminhões</span><span>Tratores</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.18s" data-c="motor" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-201</span><span class="cat">Motor</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cummins_Diesel_engine_piston_head_45deg_(cropped).jpg?width=500" alt="Pistão diesel"></div>
+          <div class="bd"><h3>Pistão e Anéis</h3><p>Pistões, anéis, camisas e bronzinas para retífica completa.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" data-c="motor" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-202</span><span class="cat">Motor</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/T27_crankshaft_noBG.jpg?width=500" alt="Virabrequim"></div>
+          <div class="bd"><h3>Virabrequim</h3><p>Virabrequins, comandos de válvulas e engrenagens de distribuição.</p><div class="apl"><span>Caminhões</span><span>Tratores</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.06s" data-c="motor" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-203</span><span class="cat">Motor</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gaskets.jpg?width=500" alt="Juntas do motor"></div>
+          <div class="bd"><h3>Juntas e Vedação</h3><p>Jogos de juntas, junta de cabeçote, retentores e anéis o-ring.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.12s" data-c="freio" data-l="caminhao guincho">
+          <div class="ph"><span class="ref mono">TG-301</span><span class="cat">Freio</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Truck_air_compressor.jpg?width=500" alt="Compressor de ar"></div>
+          <div class="bd"><h3>Compressor de Ar</h3><p>Compressores, válvulas e câmaras para o freio a ar do caminhão.</p><div class="apl"><span>Caminhões</span><span>Guincho</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.18s" data-c="freio" data-l="caminhao guincho trator">
+          <div class="ph"><span class="ref mono">TG-302</span><span class="cat">Freio</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Drum_brake_testrender.jpg?width=500" alt="Freio a tambor"></div>
+          <div class="bd"><h3>Freio a Tambor</h3><p>Lonas, sapatas, tambores, molas e reparos de freio.</p><div class="apl"><span>Caminhões</span><span>Guincho</span><span>Tratores</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" data-c="eletrica" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-401</span><span class="cat">Elétrica</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_alternator.jpg?width=500" alt="Alternador"></div>
+          <div class="bd"><h3>Alternador</h3><p>Alternadores, motores de partida, reguladores e sensores.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.06s" data-c="arrefecimento" data-l="caminhao trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-501</span><span class="cat">Arrefec.</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_radiator.jpg?width=500" alt="Radiador"></div>
+          <div class="bd"><h3>Radiador</h3><p>Radiadores, bombas d'água, ventoinhas e mangueiras.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.12s" data-c="transmissao" data-l="caminhao trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-601</span><span class="cat">Transm.</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tapered-roller-bearing_din720_ex.png?width=500" alt="Rolamento cônico"></div>
+          <div class="bd"><h3>Rolamentos</h3><p>Rolamentos de roda, câmbio e diferencial, cubos e retentores.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+        <article class="prod reveal" style="--d:.18s" data-c="transmissao" data-l="caminhao diesel trator amarela guincho">
+          <div class="ph"><span class="ref mono">TG-602</span><span class="cat">Transm.</span><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Optibelt_Keilriemen.jpg?width=500" alt="Correias"></div>
+          <div class="bd"><h3>Correias</h3><p>Correias em V, poly-V e dentadas, tensores e polias.</p><div class="apl"><span>Caminhões</span><span>Tratores</span><span>Máquinas</span></div><button class="cotar" data-cotar>Cotar <svg><use href="#i-arr"/></svg></button></div>
+        </article>
+      </div>
+      <p class="empty" id="empty">Nenhuma peça encontrada aqui. <a href="#contato">Manda pra gente</a> que a gente procura.</p>
+      <p class="note">Fotos ilustrativas. Trabalhamos com muito mais itens além dos mostrados aqui.</p>
+    </div>
+  </section>
+
+  <section class="tow" id="guincho">
+    <div class="hz"></div>
+    <div class="tow-in">
+      <div class="tow-img reveal left"><div class="bg" id="towBg"></div></div>
+      <div class="tow-txt reveal right">
+        <h2>Guincho parado<br>é <em>serviço perdido.</em></h2>
+        <p>Atendemos quem trabalha com guincho, plataforma e reboque. Peça pro chassi, pro motor e pro equipamento, com envio rápido.</p>
+        <ul class="tow-list">
+          <li>Motor e injeção diesel</li>
+          <li>Freio a ar</li>
+          <li>Embreagem e câmbio</li>
+          <li>Suspensão e molas</li>
+          <li>Elétrica e iluminação</li>
+          <li>Cilindros hidráulicos</li>
+        </ul>
+        <div><button class="btn btn-y" data-go="guincho">Ver peças para guincho <svg class="arr"><use href="#i-arr"/></svg></button></div>
+      </div>
+    </div>
+    <div class="hz"></div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="num">03</span>
+        <span class="k">Como funciona</span>
+        <h2>Cotação em 3 passos</h2>
+        <p>Sem cadastro, sem complicação. É tudo pelo WhatsApp.</p>
+      </div>
+      <div class="steps reveal" id="steps">
+        <div class="step"><div class="ic"><svg><use href="#i-cam"/></svg></div><span class="mono">PASSO 01</span><h3>Mande a peça</h3><p>Foto, código ou o modelo da máquina. O que você tiver em mãos.</p></div>
+        <div class="step"><div class="ic"><svg><use href="#i-check"/></svg></div><span class="mono">PASSO 02</span><h3>A gente confere</h3><p>Conferimos a aplicação e passamos preço e prazo de entrega.</p></div>
+        <div class="step"><div class="ic"><svg><use href="#i-truck"/></svg></div><span class="mono">PASSO 03</span><h3>Enviamos</h3><p>Despachamos para a sua oficina, fazenda, obra ou pátio, em todo o Brasil.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" id="marcas">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="num">04</span>
+        <span class="k">Marcas</span>
+        <h2>Peças compatíveis com</h2>
+      </div>
+    </div>
+    <div class="mq reveal"><div class="tr">
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Logo_2010.svg?width=300" alt="Mercedes-Benz"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Volvo_Trucks_Logo.png?width=300" alt="Volvo"></div>
+      <div class="logo"><img loading="lazy" src="https://en.wikipedia.org/wiki/Special:FilePath/Scania_Logo.svg?width=300" alt="Scania"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_da_Volkswagen_Caminh%C3%B5es_e_%C3%94nibus.svg?width=300" alt="Volkswagen Caminhões"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Iveco_Logo_2023.svg?width=300" alt="Iveco"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/DAF_logo.svg?width=300" alt="DAF"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cummins_logo.svg?width=300" alt="Cummins"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/MWM_(Brazil)_logo.svg?width=300" alt="MWM"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Perkins-Logo.svg?width=300" alt="Perkins"></div>
+    </div></div>
+    <div class="mq rev reveal"><div class="tr">
+      <div class="logo"><img loading="lazy" src="https://en.wikipedia.org/wiki/Special:FilePath/John_Deere_Logo_%E2%80%93_Flat_2_Color.svg?width=300" alt="John Deere"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Case-agri-logo.svg?width=300" alt="Case IH"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Holland_Logo_2023.png?width=300" alt="New Holland"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/MF_Logo_2022.png?width=300" alt="Massey Ferguson"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Valtra_Logo_Black_Outline_RGB.png?width=300" alt="Valtra"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_logo.svg?width=300" alt="Caterpillar"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Komatsu_company_logos.svg?width=300" alt="Komatsu"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/JCB_(J.C._Bamford_Excavators_Limited)_logo.svg?width=300" alt="JCB"></div>
+      <div class="logo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Case_Construction_logo.svg?width=300" alt="Case Construction"></div>
+    </div></div>
+    <p class="note">Marcas citadas pertencem aos seus fabricantes e indicam apenas compatibilidade.</p>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="num">05</span>
+        <span class="k">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <div class="qa reveal"><button aria-expanded="false">Vocês enviam para todo o Brasil?<i></i></button><div class="ans"><div><p>Sim. Enviamos para qualquer cidade. Prazo e frete vão junto com a cotação.</p></div></div></div>
+        <div class="qa reveal" style="--d:.06s"><button aria-expanded="false">Trabalham com peça de caminhão?<i></i></button><div class="ans"><div><p>Sim. Caminhões leves, médios e pesados, motores diesel e caminhões guincho e plataforma.</p></div></div></div>
+        <div class="qa reveal" style="--d:.12s"><button aria-expanded="false">Não sei o código da peça. E agora?<i></i></button><div class="ans"><div><p>Sem problema. Mande a marca, o modelo e uma foto da peça. A gente identifica pra você.</p></div></div></div>
+        <div class="qa reveal" style="--d:.18s"><button aria-expanded="false">Como peço uma cotação?<i></i></button><div class="ans"><div><p>Toque em “Cotar” em qualquer peça ou preencha o formulário abaixo. A mensagem abre pronta no WhatsApp.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-sec dark" id="contato">
+    <div class="wrap contact">
+      <div class="reveal left">
+        <div class="shead" style="margin-bottom:10px">
+          <span class="num">06</span>
+          <span class="k">Contato</span>
+          <h2>Fala com a gente</h2>
+        </div>
+        <a class="bigtel" href="tel:+5562994736108">(62) 99473-6108</a>
+        <div class="clist">
+          <a href="https://wa.me/5562994736108" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><strong>(62) 99473-6108</strong></span></a>
+          <a href="tel:+5562994736108"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Telefone</small><strong>(62) 99473-6108</strong></span></a>
+          <a href="mailto:tracgynpecas@gmail.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>E-mail</small><strong>tracgynpecas@gmail.com</strong></span></a>
+        </div>
+      </div>
+      <form id="form" class="reveal right" novalidate>
+        <h3>Pedir cotação</h3>
+        <div class="row">
+          <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome"></label>
+          <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Cidade / UF"></label>
+        </div>
+        <div class="row">
+          <label>Tipo de máquina
+            <select name="tipo"><option>Caminhão</option><option>Motor diesel</option><option>Guincho / plataforma</option><option>Trator / agrícola</option><option>Linha amarela</option><option>Outro</option></select>
+          </label>
+          <label>Marca e modelo<input name="modelo" placeholder="Ex.: Mercedes Atego 1719"></label>
+        </div>
+        <label>Peça que precisa<textarea name="peca" id="peca" placeholder="Descreva a peça, o código ou a aplicação"></textarea></label>
+        <button class="btn btn-wa" type="submit" id="enviar"><svg><use href="#i-wa"/></svg><span>Enviar pelo WhatsApp</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="hz"></div>
+  <div class="wrap">
+    <div class="foot">
+      <img src="img/logo-transparente.webp" alt="TracGyn" width="1451" height="835" loading="lazy">
+      <nav><a href="#linhas">Linhas</a><a href="#pecas">Peças</a><a href="#como">Como funciona</a><a href="#marcas">Marcas</a><a href="#contato">Contato</a></nav>
+      <div class="c"><a href="tel:+5562994736108">(62) 99473-6108</a><br><a href="mailto:tracgynpecas@gmail.com">tracgynpecas@gmail.com</a></div>
+    </div>
+    <small>© <span id="ano"></span> TracGyn Peças. Fotos ilustrativas: Unsplash e Wikimedia Commons. Marcas citadas pertencem aos seus fabricantes.</small>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-y" href="tel:+5562994736108"><svg><use href="#i-phone"/></svg>Ligar</a>
+  <a class="btn btn-wa" href="https://wa.me/5562994736108?text=Ol%C3%A1%2C%20TracGyn!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+<button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg><use href="#i-up"/></svg></button>
+<a class="wa-float" href="https://wa.me/5562994736108?text=Ol%C3%A1%2C%20TracGyn!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg><use href="#i-wa"/></svg><span></span></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const WA = 'https://wa.me/5562994736108?text=';
+  $('#ano').textContent = new Date().getFullYear();
+
+  // Título palavra por palavra
+  const t = $('#title');
+  const parts = [...t.childNodes].flatMap(n => n.textContent.trim().split(/\s+/).filter(Boolean).map(w => ({w, y: n.nodeType === 1})));
+  t.innerHTML = parts.map((p, i) => `<span class="w${p.y ? ' y' : ''}" style="animation-delay:${.3 + i * .09}s">${p.w}</span>`).join(' ');
+
+  // Menu celular
+  const menu = $('#menu'), burger = $('#burger');
+  const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+
+  // Ripple
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.btn, .fchip, .cotar, .qa button');
+    if (!el) return;
+    const r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.style.overflow = 'hidden'; el.appendChild(s); setTimeout(() => s.remove(), 650);
+  });
+
+  // Toast
+  const toast = $('#toast'); let tt;
+  const say = m => { $('span', toast).textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
+
+  // Revelar ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  $$('.reveal').forEach(el => io.observe(el));
+
+  // Transição com faixas ao navegar
+  const curtain = $('#curtain'), nomes = {inicio: 'Início', linhas: 'Linhas', pecas: 'Peças', como: 'Como funciona', marcas: 'Marcas', faq: 'Dúvidas', contato: 'Contato', guincho: 'Guincho'};
+  let busy = false;
+  const goTo = (id, after) => {
+    const tgt = document.getElementById(id);
+    if (!tgt || busy) return;
+    setMenu(false); busy = true;
+    $('b', curtain).textContent = nomes[id] || '';
+    curtain.className = 'curtain in';
+    setTimeout(() => {
+      const html = document.documentElement; html.style.scrollBehavior = 'auto';
+      scrollTo(0, id === 'inicio' ? 0 : tgt.getBoundingClientRect().top + scrollY - $('#topo').offsetHeight);
+      html.style.scrollBehavior = '';
+      after && after();
+      const again = $$('.reveal', tgt); again.forEach(el => el.classList.remove('in'));
+      curtain.className = 'curtain out';
+      setTimeout(() => again.forEach(el => el.classList.add('in')), 220);
+      setTimeout(() => { curtain.className = 'curtain'; busy = false; }, 700);
+    }, 560);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!document.getElementById(id)) return;
+    e.preventDefault(); goTo(id);
+  });
+
+  // Rolagem: progresso, sombra, topo, menu ativo, parallax
+  const topo = $('#topo'), bar = $('#progress'), up = $('#toTop'), heroBg = $('#heroBg'), towBg = $('#towBg'), tow = $('#guincho'), mbar = $('#mbar');
+  const secs = $$('#menu a').map(a => [a, $(a.getAttribute('href'))]);
+  let tick = false;
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    topo.classList.toggle('scrolled', y > 40);
+    up.classList.toggle('show', y > 700);
+    mbar.classList.toggle('show', y > 300);
+    if (y < innerHeight * 1.3) heroBg.style.transform = `translate3d(0,${Math.min(y * .25, 70)}px,0)`;
+    const r = tow.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) towBg.style.transform = `translate3d(0,${Math.max(-70, Math.min(70, (r.top + r.height / 2 - innerHeight / 2) * -.15))}px,0)`;
+    let cur = secs[0][0];
+    secs.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = a; });
+    secs.forEach(([a]) => a.classList.toggle('active', a === cur));
+    tick = false;
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  onScroll();
+  up.addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
+
+  // Catálogo: categoria + linha + busca
+  const busca = $('#busca'), prods = $$('#prodGrid .prod'), count = $('#count'), empty = $('#empty'), lpill = $('#lpill');
+  const nomesLinha = {caminhao: 'Caminhões', diesel: 'Motores diesel', guincho: 'Guincho', trator: 'Tratores', amarela: 'Linha amarela'};
+  let cat = 'todos', linha = '';
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function filtrar() {
+    const q = norm(busca.value.trim());
+    let n = 0;
+    prods.forEach(p => {
+      const ok = (cat === 'todos' || p.dataset.c === cat) && (!linha || p.dataset.l.split(' ').includes(linha)) && (!q || norm(p.textContent).includes(q));
+      if (ok) {
+        n++;
+        if (p.hidden) { p.hidden = false; p.classList.add('hide'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('hide'))); }
+      } else if (!p.hidden) {
+        p.classList.add('hide'); setTimeout(() => { if (p.classList.contains('hide')) p.hidden = true; }, 300);
+      }
+    });
+    count.innerHTML = `<b>${n}</b> ${n === 1 ? 'peça' : 'peças'}`;
+    empty.classList.toggle('show', n === 0);
+    lpill.classList.toggle('show', !!linha);
+    $('span', lpill).textContent = 'Linha: ' + (nomesLinha[linha] || '');
+  }
+  $$('.fchip').forEach(b => b.addEventListener('click', () => {
+    $$('.fchip').forEach(x => x.classList.toggle('on', x === b));
+    cat = b.dataset.c; filtrar();
+    b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+  }));
+  busca.addEventListener('input', filtrar);
+  lpill.addEventListener('click', () => { linha = ''; filtrar(); });
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => goTo('pecas', () => {
+    linha = b.dataset.go; cat = 'todos'; busca.value = '';
+    $$('.fchip').forEach(x => x.classList.toggle('on', x.dataset.c === 'todos'));
+    filtrar();
+  })));
+  filtrar();
+
+  // Cotar -> WhatsApp
+  $$('[data-cotar]').forEach(b => b.addEventListener('click', () => {
+    const p = b.closest('.prod'), nome = $('h3', p).textContent, ref = $('.ref', p).textContent;
+    say(`Abrindo WhatsApp: ${nome}`);
+    setTimeout(() => window.open(WA + encodeURIComponent(`Olá, TracGyn! Gostaria de cotar: ${nome} (${ref}).`), '_blank'), 350);
+  }));
+
+  // FAQ
+  $$('.qa button').forEach(b => b.addEventListener('click', () => {
+    const qa = b.parentElement, open = !qa.classList.contains('open');
+    $$('.qa').forEach(x => { x.classList.remove('open'); $('button', x).setAttribute('aria-expanded', false); });
+    if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', true); }
+  }));
+
+  // Marcas: duplica a faixa para rolar sem fim
+  $$('.mq .tr').forEach(tr => tr.innerHTML += tr.innerHTML.replace(/<img /g, '<img aria-hidden="true" '));
+
+  // Formulário -> WhatsApp
+  const form = $('#form'), peca = $('#peca');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (!f.get('nome').trim() || !f.get('peca').trim()) {
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      say('Preencha seu nome e a peça que precisa');
+      (f.get('nome').trim() ? peca : $('input[name=nome]', form)).focus();
+      return;
+    }
+    const msg = ['Olá, TracGyn! Gostaria de uma cotação.', 'Nome: ' + f.get('nome'),
+      f.get('cidade') && 'Cidade: ' + f.get('cidade'), 'Máquina: ' + f.get('tipo'),
+      f.get('modelo') && 'Marca/modelo: ' + f.get('modelo'), 'Peça: ' + f.get('peca')].filter(Boolean).join('\n');
+    const btn = $('#enviar'); $('span', btn).textContent = 'Abrindo o WhatsApp…';
+    setTimeout(() => $('span', btn).textContent = 'Enviar pelo WhatsApp', 2500);
+    window.open(WA + encodeURIComponent(msg), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
